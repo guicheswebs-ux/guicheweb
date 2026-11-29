@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administração — Guichê Web</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f3f4;color:#30343a;font-family:Arial,sans-serif}
+header{background:#252a30;color:#fff;padding:18px max(20px,calc((100% - 700px)/2));font-size:22px;font-weight:bold}
+header span{color:#76d17b}main{max-width:620px;margin:35px auto;padding:0 16px}
+.card{background:#fff;border:1px solid #ddd;border-radius:12px;padding:24px;box-shadow:0 3px 12px #0000000a}
+h1{font-size:23px;font-weight:500;margin:0 0 18px}label{display:block;margin:14px 0 6px;color:#666;font-size:13px}
+input,select{width:100%;padding:12px;border:1px solid #ccc;border-radius:6px;font-size:15px}
+button{border:0;background:#65b96d;color:white;font-weight:bold;padding:13px 16px;border-radius:7px;cursor:pointer;width:100%;margin-top:16px}
+button.secondary{background:#60666d}.hidden{display:none!important}.msg{font-size:13px;margin-top:12px;min-height:18px;color:#4e8b54}
+.note{background:#fff3da;border:1px solid #ecd6a5;border-radius:6px;padding:12px;font-size:12px;line-height:1.5;color:#765c2c;margin-top:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.top a{color:#568c5a;font-size:13px}
+</style></head>
+<body>
+<header>guichê<span>web</span> / administração</header>
+<main>
+<section class="card" id="login">
+<h1>Acesso administrativo</h1>
+<p>Entre com a senha configurada no servidor.</p>
+<label for="password">Senha</label><input id="password" type="password" autocomplete="current-password">
+<button onclick="login()">ENTRAR</button><div class="msg" id="loginMsg"></div>
+<div class="note">A página administrativa é separada do site público. A autenticação é verificada no servidor.</div>
+</section>
+<section class="card hidden" id="dashboard">
+<div class="top"><h1>Editar ingresso demonstrativo</h1><a href="/" target="_blank">Abrir site público ↗</a></div>
+<label for="event">Nome do evento</label><input id="event">
+<label for="date">Data do evento</label><input id="date">
+<label for="ticket">Tipo de ingresso</label><input id="ticket">
+<label for="sector">Setor</label><input id="sector">
+<label for="sender">Nome de quem transferiu</label><input id="sender">
+<label for="status">Situação</label><select id="status"><option>LIBERADO</option><option>PENDENTE</option><option>RECEBIDO</option></select>
+<button onclick="save()">SALVAR ALTERAÇÕES</button>
+<button class="secondary" onclick="logout()">SAIR</button>
+<div class="msg" id="saveMsg"></div>
+<div class="note">Conteúdo fictício para aula. QR Code ilustrativo e sem validade. As alterações são armazenadas no servidor deste projeto.</div>
+</section>
+</main>
+<script>
+async function login(){
+ const msg=document.getElementById('loginMsg');
+ try{
+  const r=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:document.getElementById('password').value})});
+  const d=await r.json();
+  if(!r.ok)throw new Error(d.error||'Não foi possível entrar.');
+  document.getElementById('login').classList.add('hidden');
+  document.getElementById('dashboard').classList.remove('hidden');
+  await load();
+ }catch(e){msg.textContent=e.message}
+}
+async function load(){
+ const r=await fetch('/api/ticket');const d=await r.json();
+ for(const k of ['event','date','ticket','sector','sender','status'])document.getElementById(k).value=d[k]||'';
+}
+async function save(){
+ const data={};
+ for(const k of ['event','date','ticket','sector','sender','status'])data[k]=document.getElementById(k).value.trim();
+ const msg=document.getElementById('saveMsg');
+ try{
+  const r=await fetch('/api/admin/ticket',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  const d=await r.json();if(!r.ok)throw new Error(d.error||'Falha ao salvar.');
+  msg.textContent='Alterações salvas no servidor.';
+ }catch(e){msg.textContent=e.message}
+}
+async function logout(){
+ await fetch('/api/admin/logout',{method:'POST'});
+ document.getElementById('dashboard').classList.add('hidden');
+ document.getElementById('login').classList.remove('hidden');
+ document.getElementById('password').value='';
+}
+</script></body></html>

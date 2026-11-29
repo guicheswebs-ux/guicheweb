@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guichê Web — Demonstração</title>
+<style>
+:root{--green:#65b96d;--dark:#252a30;--line:#dedede;--muted:#707070}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f4f5;color:#333;font-family:Arial,Helvetica,sans-serif}
+header{height:66px;background:var(--dark);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100% - 760px)/2));box-shadow:0 2px 8px #0002}
+.brand{font-size:24px;font-weight:700;letter-spacing:-1px}.brand b{color:#76d17b}.brand small{font-size:10px;color:#9ee5a0;vertical-align:top;margin-right:5px}
+.menu{border:1px solid #aaa;border-radius:5px;padding:9px 13px;font-size:20px}
+main{max-width:650px;margin:0 auto;padding:28px 18px 48px}
+h1{font-size:30px;font-weight:400;text-align:center;color:#666;margin:14px 0 30px}
+.panel{background:#fff;border:1px solid #ddd;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px #0000000a}
+.pad{padding:22px}
+.eyebrow{font-size:12px;letter-spacing:.08em;color:#777;font-weight:bold}
+.notice{border-left:5px solid var(--green);background:#edf7e9;padding:15px;margin:16px 0;border-radius:4px;color:#527c52;line-height:1.5}
+.btn{border:0;border-radius:7px;padding:14px 18px;font-weight:bold;cursor:pointer;font-size:15px;width:100%;background:var(--green);color:white}
+.btn.secondary{background:#666}.btn:focus{outline:3px solid #9bd49e;outline-offset:2px}
+.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.hidden{display:none!important}
+.step{display:flex;gap:9px;align-items:center;margin-bottom:18px}
+.pill{font-size:12px;padding:6px 12px;border-radius:20px;border:1px solid #bbb;color:#777}
+.pill.green{background:#e8f5e8;color:#508b55;border-color:#b7d8b8}
+.rows{border:1px solid #ddd;border-radius:6px;overflow:hidden;margin:14px 0}
+.data-row{display:grid;grid-template-columns:112px 1fr;gap:10px;padding:12px 13px;border-bottom:1px solid #ddd;line-height:1.4}
+.data-row:last-child{border-bottom:0}
+.data-row strong{text-align:right;color:#777;font-size:14px}
+.received{background:#e9f4df;border-left:5px solid #78bd80;padding:16px;margin:14px 0;line-height:1.5;color:#64845f}
+.sender{background:#fff;padding:12px;margin-top:12px;color:#777}
+.refund{display:flex;justify-content:space-between;gap:12px;padding:12px 4px;color:#777;line-height:1.4}
+.qr-wrap{display:flex;flex-direction:column;align-items:center;gap:9px;padding:14px}
+.qr{width:118px;height:118px;background:white;border:8px solid white;box-shadow:0 0 0 1px #ddd}
+.demo-tag{font-size:11px;font-weight:bold;letter-spacing:.04em;color:#8a5a13;background:#fff2d8;border:1px solid #f0d39b;padding:6px 9px;border-radius:4px;text-align:center}
+@media(max-width:420px){h1{font-size:26px}.data-row{grid-template-columns:94px 1fr;font-size:14px}.data-row strong{font-size:12px}}
+
+
+</style>
+</head>
+<body>
+<header><div class="brand"><small>▣</small> guichê<b>web</b></div><div class="menu" aria-label="Menu">☰</div></header>
+<main>
+  <section id="step1" class="panel pad">
+    <div class="eyebrow">ÁREA DE DEMONSTRAÇÃO</div>
+    <h1>Você recebeu um ingresso!</h1>
+    <p>Há um ingresso demonstrativo aguardando sua aceitação.</p>
+    <div class="rows">
+      <div class="data-row"><strong>EVENTO</strong><span>Manifesto Musical — Brasília (12/09/2026)</span></div>
+      <div class="data-row"><strong>INGRESSO</strong><span>Arquibancada Inferior (Solidária) — 2 LOTE + 1KG DE ALIMENTO</span></div>
+      <div class="data-row"><strong>SETOR</strong><span>Arquibancada Inferior</span></div>
+    </div>
+    <button class="btn" onclick="showStep(2)">ACEITAR INGRESSO</button>
+    <p class="muted" style="text-align:center">Protótipo fictício para uso em aula. Nenhuma compra ou transferência real acontece.</p>
+  </section>
+
+  <section id="step2" class="panel pad hidden">
+    <div class="step"><span class="pill green">INGRESSO ACEITO</span></div>
+    <h1>Ingresso aceito!</h1>
+    <div class="notice"><strong>✓ Aceitação registrada nesta demonstração.</strong><br>Agora, para visualizar o ingresso, utilize o link enviado pelo WhatsApp.</div>
+    <p class="muted">Este site não envia mensagens. A referência ao WhatsApp é apenas parte do exemplo didático.</p>
+    <div class="notice"><strong>Quando o ingresso aparece?</strong><br>A visualização do ingresso no site será liberada quando faltarem 12 horas para o evento.</div>
+    <button class="btn" onclick="showStep(3)">SIMULAR LIBERAÇÃO (12 HORAS)</button>
+    <p class="muted" style="text-align:center">Botão de simulação para a apresentação em sala.</p>
+  </section>
+
+  <section id="step3" class="panel hidden">
+    <div class="pad">
+      <div class="step"><span class="pill">#3　▦</span><span class="pill">WEB</span><span class="pill green">RECEBIDO</span></div>
+      <h1 style="margin:8px 0 24px">Ingressos do Pedido</h1>
+      <div class="rows">
+        <div class="data-row"><strong>EVENTO</strong><span>Manifesto Musical - Brasília - (12/09/2026)</span></div>
+        <div class="data-row"><strong>INGRESSO</strong><span>Arquibancada Inferior (Solidária) - 2 LOTE + 1KG DE ALIMENTO</span></div>
+        <div class="data-row"><strong>SETOR</strong><span>Arquibancada Inferior</span></div>
+        <div class="data-row"><strong>SITUAÇÃO</strong><span>☑ LIBERADO</span></div>
+      </div>
+      <div class="received"><strong>✓　Ingresso recebido</strong><br>Transferido nesta demonstração por Laura Esther Castro Santos
+        <div class="sender">De: Laura Esther Castro Santos - ***.511.311-**<br><span class="muted">Dados fictícios para demonstração</span></div>
+      </div>
+      <div class="refund"><strong>DEVOLUÇÃO</strong><span style="color:#76a66e">Disponível até 12/09/2026<br>06:00</span></div>
+      <button class="btn secondary" onclick="alert('Função ilustrativa: nenhuma devolução real é realizada.')">DEVOLVER</button>
+    </div>
+    <div class="qr-wrap">
+      <svg class="qr" viewBox="0 0 21 21" role="img" aria-label="QR code ilustrativo sem validade" shape-rendering="crispEdges">
+        <rect width="21" height="21" fill="#fff"/>
+        <script type="application/ecmascript"><![CDATA[]]></script>
+        <g fill="#111">
+          <path d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/>
+          <path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/>
+          <path d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2z"/>
+          <path d="M8 0h2v2H8zM11 1h2v2h-2zM8 4h2v2H8zM10 7h2v2h-2zM7 9h2v2H7zM11 10h2v2h-2zM14 8h2v2h-2zM18 8h2v2h-2zM8 13h2v2H8zM11 14h2v2h-2zM14 12h2v2h-2zM17 13h2v2h-2zM8 17h2v2H8zM11 18h2v2h-2zM14 16h2v2h-2zM18 18h2v2h-2zM6 8h2v2H6zM4 11h2v2H4zM19 10h2v2h-2zM10 5h2v2h-2z"/>
+        </g>
+      </svg>
+      <div class="demo-tag">QR CODE ILUSTRATIVO — SEM VALIDADE</div>
+      <p class="muted" style="text-align:center">Não permite entrada no evento.</p>
+    </div>
+  </section>
+
+  <p class="demo-tag" style="margin-top:16px">DEMONSTRAÇÃO EDUCACIONAL • INGRESSO FICTÍCIO • SEM VALIDADE</p>
+</main>
+<script>
+function showStep(n){
+  document.querySelectorAll('#step1,#step2,#step3').forEach(s=>s.classList.add('hidden'));
+  document.getElementById('step'+n).classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function setText(selector, value){
+  const el=document.querySelector(selector);
+  if(el) el.textContent=value;
+}
+async function loadTicketData(){
+  try{
+    const response=await fetch('/api/ticket');
+    if(!response.ok) return;
+    const d=await response.json();
+    const first=document.querySelectorAll('#step1 .data-row');
+    if(first.length>=3){
+      first[0].lastElementChild.textContent=d.event+' ('+d.date+')';
+      first[1].lastElementChild.textContent=d.ticket;
+      first[2].lastElementChild.textContent=d.sector;
+    }
+    const rows=document.querySelectorAll('#step3 .data-row');
+    if(rows.length>=4){
+      rows[0].lastElementChild.textContent=d.event+' - ('+d.date+')';
+      rows[1].lastElementChild.textContent=d.ticket;
+      rows[2].lastElementChild.textContent=d.sector;
+      rows[3].lastElementChild.textContent='☑ '+d.status;
+    }
+    const received=document.querySelector('#step3 .received');
+    if(received){
+      const safe=document.createElement('span');
+      safe.textContent=d.sender;
+      received.innerHTML='<strong>✓　Ingresso recebido</strong><br>Transferido nesta demonstração por ';
+      received.appendChild(safe);
+      const sender=document.createElement('div');
+      sender.className='sender';
+      sender.append('De: '+d.sender);
+      const note=document.createElement('span');
+      note.className='muted';
+      note.textContent='Dados fictícios para demonstração';
+      sender.appendChild(document.createElement('br'));
+      sender.appendChild(note);
+      received.appendChild(sender);
+    }
+  }catch(e){console.warn('Não foi possível carregar os dados demonstrativos.')}
+}
+loadTicketData();
+</script>
+</body>
+</html>
